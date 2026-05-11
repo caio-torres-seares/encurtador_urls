@@ -1,15 +1,87 @@
-# encurtador-urls
+# 🔗 Encurtador de URLs
 
-To install dependencies:
+Um encurtador de URLs simples, rápido e moderno construído com **Bun**, **TypeScript** e **SQLite**.
 
-```bash
-bun install
+## 🚀 Funcionalidades
+
+-   **Encurtamento de URLs:** Transforma URLs longas em links curtos e fáceis de compartilhar.
+-   **Redirecionamento Automático:** Redireciona instantaneamente o usuário para a URL original.
+-   **Estatísticas e QR Code:** Visualize o número de acessos e gere um QR Code para cada link encurtado.
+-   **Listagem de URLs:** Interface simples para visualizar todos os links criados.
+-   **Persistência:** Utiliza SQLite para armazenar os dados de forma eficiente.
+
+## 🛠️ Tecnologias Utilizadas
+
+-   [Bun](https://bun.sh/) - Runtime JavaScript/TypeScript rápido.
+-   [TypeScript](https://www.typescriptlang.org/) - Tipagem estática para maior segurança.
+-   [SQLite](https://sqlite.org/) - Banco de dados leve e integrado.
+-   [QR Code API](https://goqr.me/api/) - Geração dinâmica de QR Codes.
+
+## 📦 Instalação e Execução
+
+### Pré-requisitos
+
+-   [Bun](https://bun.sh/) instalado em sua máquina.
+
+### Passos
+
+1. Instale as dependências:
+   ```bash
+   bun install
+   ```
+
+2. Configure as variáveis de ambiente:
+   - Copie o arquivo de exemplo:
+     ```bash
+     cp .env.example .env
+     ```
+   - (Opcional) Edite o arquivo `.env` para alterar a porta padrão (`PORTA`).
+
+3. Inicie o servidor:
+   ```bash
+   bun run index.ts
+   ```
+   O servidor estará disponível em `http://localhost:3000` (ou na porta definida na variável de ambiente `PORTA`).
+
+## 📡 API Endpoints
+
+### Encurtar URL
+- **POST** `/api/encurtar`
+- **Body:** `{ "urlOriginal": "https://google.com" }`
+- **Retorno:** Objeto com o código gerado e detalhes da URL.
+
+### Listar URLs
+- **GET** `/api/urls`
+- **Retorno:** Lista de todas as URLs encurtadas cadastradas.
+
+### Estatísticas
+- **GET** `/stats/:codigo`
+- **Retorno:** Página HTML com estatísticas de acesso e QR Code.
+
+### Redirecionamento
+- **GET** `/:codigo`
+- **Ação:** Redireciona para a URL original associada ao código.
+
+## 📂 Estrutura do Projeto
+
+```text
+├── src/
+│   ├── routes/          # Definição das rotas (API, Redirecionamento, Stats, Estáticos)
+│   ├── banco.ts         # Configuração e operações do SQLite
+│   ├── index.ts         # Ponto de entrada do servidor
+│   ├── router.ts        # Orquestrador de rotas
+│   ├── tipos.ts         # Definições de interfaces TypeScript
+│   └── util.ts          # Funções utilitárias (geração de código, validação)
+├── public/              # Arquivos do frontend (HTML, CSS, JS)
+├── data/                # Armazenamento do banco de dados SQLite
+└── tests/               # Testes automatizados
 ```
 
-To run:
+## 🧪 Testes
 
+Para executar os testes unitários:
 ```bash
-bun run index.ts
+bun test
 ```
 
-This project was created using `bun init` in bun v1.3.13. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+---
