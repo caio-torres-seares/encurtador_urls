@@ -10,6 +10,28 @@ Um encurtador de URLs simples, rápido e moderno construído com **Bun**, **Type
 -   **Listagem de URLs:** Interface simples para visualizar todos os links criados.
 -   **Persistência:** Utiliza SQLite para armazenar os dados de forma eficiente.
 
+# Desafios implementados
+
+Foram implementados os seguintes desafios no projeto:
+
+-  **Desafio B — Página de estatísticas:** Foi criada a rota `GET /stats/:codigo`, que retorna uma página HTML com informações da URL encurtada, incluindo: URL original, data de criação, quantidade de acessos e um QR Code gerado utilizando a API pública `api.qrserver.com`.
+
+- **Desafio D — Testes automatizados**  
+  Foram implementados testes utilizando o test runner nativo do Bun para cobrir as funções dos arquivos `util.ts` e `banco.ts`.  
+
+  Para executar os testes:
+  ```bash
+  bun test
+  ```
+
+- **Desafio E — Variáveis de ambiente** Foi configurado o uso de variáveis de ambiente através de um arquivo .env, contendo por exemplo:
+  ```
+  PORTA=3000
+  ```
+  A variável é acessada na aplicação via `process.env.PORTA`. 
+  Para alterar a porta da aplicação, basta modificar o valor no arquivo .env.
+
+
 ## 🛠️ Tecnologias Utilizadas
 
 -   [Bun](https://bun.sh/) - Runtime JavaScript/TypeScript rápido.
